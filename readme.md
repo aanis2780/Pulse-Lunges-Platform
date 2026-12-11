@@ -1,82 +1,133 @@
-# Medical Quiz Platform: Cardiac & NLP Simulation
-*A comprehensive training platform for clinical diagnosis through audio analysis and semantic evaluation.*
+# Pulse Lunges Platform: medical training quizzes with a French clinical NLP model
 
-## Introduction
-This platform is a specialized medical training tool designed to bridge the gap between theoretical knowledge and practical diagnostic skills. It features two distinct assessment modules: a cardiac audio analysis engine for detecting heart pathologies, and an AI-driven NLP system to evaluate clinical reasoning through semantic analysis of student responses. The platform includes a full administrative dashboard for instructors to manage medical cases, monitor student progress, and grade assessments.
+A web platform where medical students train on cardiac cases: they identify heart sounds from audio recordings, and they practise the patient interview by typing questions that a fine-tuned French medical language model understands.
 
-## Architecture Overview
-The application is structured into a client-server model using a decoupled architecture for the AI processing module.
+*Bachelor's final-year project (2025). The UI and the model work in French.*
 
+## My contribution
 
-## AI Engine: Data & Model Training
+The PHP web application already existed. My work on it:
 
-To ensure accurate clinical classification, the system uses a fine-tuned version of **DrBERT**, a transformer model pre-trained on French medical corpus.
+- **The AI engine (all of it):** the training dataset, fine-tuning [DrBERT](https://huggingface.co/Dr-BERT/DrBERT-4GB) to classify interview questions into 8 clinical themes, the keyword fallback, the Flask classification API, and its evaluation.
+- **Backend hardening of the PHP application:** login checks on every protected page, output escaping, CSRF protection, password handling fixes, and the Docker setup.
 
-### 1. Dataset
-The model was trained on a categorized clinical dataset. A sample of the input data structure is available in `ai_engine/dataset_sample.csv`:
-* **question**: The clinical query posed to the patient.
-* **theme**: The semantic category (e.g., `douleur thoracique`, `irradiation`, `antécédents cardiovasculaires`).
+## What it does
 
-### 2. Training Pipeline (`train.py`)
-The fine-tuning process is automated via the `train.py` script. Key technical choices include:
-* **Model**: [Dr-BERT/DrBERT-4GB](https://huggingface.co/Dr-BERT/DrBERT-4GB) (Specialized for French medical language).
-* **Preprocessing**: Automated cleaning of duplicate labels and semantic normalization.
-* **Optimization**: Use of `Trainer` API with `load_best_model_at_end=True` to prevent overfitting based on validation loss.
-* **Deployment**: The resulting model is saved with a custom `label_mapping.txt` to allow dynamic inference in the Flask microservice.
+Three roles, each with its own login:
+
+| Role | Can |
+|---|---|
+| **Student** | Take the three quiz levels and see the results. |
+| **Teacher** | Create quizzes and courses (with audio), grade the level 3 cases, follow student results. |
+| **Admin** | Accept student registrations, manage students and teachers, view all grades. |
+
+Three quiz levels:
+
+1. **Level 1:** multiple-choice questions on cardiac auscultation recordings (MP3).
+2. **Level 2:** the same, with a clinical context (patient vitals and history).
+3. **Level 3, clinical interview (AI):** the student interviews a virtual patient by typing free-text questions. The model detects which topic each question is about (for example, chest pain or current treatments), and the patient's answer on that topic is revealed. When the student has gathered enough information, they submit a final diagnosis, which the teacher grades.
 
 ## Architecture
 
-```text
-+-------------------------------------------------------+
-|                USER INTERFACE (Browser)               |
-|  [Quiz 1: Audio]  [Quiz 2: Audio]  [Quiz 3: AI/NLP]   |
-+---------------------------+---------------------------+
-                            |
-                            v
-+---------------------------+---------------------------+
-|               PHP WEB SERVER (Apache)                 |
-|   - Session Management    - MySQL DB (MP3 Assets)     |
-+-------------+---------------------------+-------------+
-              |                           |
-              | (SQL Queries)             | (cURL / API)
-              v                           v
-+-------------+-------------+   +-----------------------+
-|  MySQL DATABASE (8.0)     |   |   FLASK API (Python)  |
-| (Student/Quiz/MP3 Data)   |   | (NLP Engine / DrBERT) |
-+---------------------------+   +-----------------------+ 
+```mermaid
+flowchart LR
+    B[Browser] --> W[PHP 8.2 + Apache<br/>web pages and forms]
+    W -->|SQL| D[(MySQL 8<br/>users, quizzes, results)]
+    W -->|POST /classify<br/>student question| A[Flask API + gunicorn<br/>fine-tuned DrBERT]
+    A -->|theme + confidence| W
 ```
 
+All four services (`web`, `db`, `ai`, `adminer`) run with Docker Compose.
 
-## Installation for Users
-1. Clone the repository: `git clone https://github.com/aanis2780/Pulse-Lunges-Platform#architecture`
-2. Ensure Docker and Docker Compose are installed on your machine.
-3. Run the services: `docker-compose up -d --build`
-4. Access the dashboard via your browser at: `http://localhost:8080`
+## The AI engine
 
-## Installation for Developers
-1. Clone the repository and navigate to the project root.
-2. **Database:** `database/school.sql` is loaded automatically on the first start (when `./data` is empty). Seed logins: `admin@admin.edu` / `admin`, `prof@faculte.edu` / `pass`, `etudiant@faculte.edu` / `pass`. Ensure the audio assets (MP3 files) are correctly linked in the database.
-3. **Web Environment:** Copy `.env.example` to `.env` to change the DB password. `web/config.php` reads its settings from the environment set in `docker-compose.yml`.
-4. **AI Engine(Quiz 3):** 
-   - The AI engine runs as a service defined in docker-compose.yml.
-   - The container installs `requirements.txt` (inference only, CPU torch) and runs `app.py` under gunicorn. Training needs `pip install -r requirements-train.txt`.
-5. The PHP frontend calls the Flask endpoint `FLASK_API_URL` (`http://ai:5000/classify`). Health check: `GET /health`.
+### Task
 
-## Contributor Expectations
-- Follow the established PSR-12 coding standard for PHP files.
-- Audio assets must be optimized for web playback and correctly referenced in the database.
-- Submit bug reports with clear reproduction steps and relevant database logs.
-- Branch naming convention: `feature/short-description` or `fix/short-description`.
+Classify a student's interview question into one of 8 themes:
+`antécédents cardiovasculaires`, `douleur thoracique`, `durée`, `facteurs calmants`, `facteurs déclenchants`, `irradiation`, `résultats d'examen`, `traitements en cours`.
 
-## Project Status & Limitations
-- **Availability:** This project is a private academic repository. Only a small, representative sample of the codebase and datasets has been published on GitHub for demonstration purposes.
-- **NLP Performance:** The model (DrBERT) has been fine-tuned on a custom, annotated clinical dataset. While it is highly specialized and efficient for the 8 defined medical categories, it may show limitations in semantic nuance compared to general-purpose LLMs like GPT-4. Furthermore, this model serves strictly as an educational evaluation tool; it is not intended for real-world diagnostic use without clinical oversight.
-- **Language Nuance:** The model is optimized for French medical terminology. It may occasionally struggle with colloquialisms or highly complex sentence structures outside of the provided clinical context.
-- **System Constraints:** Audio file latency may occur on low-bandwidth networks during the quiz modules.
-- **Environment:** Session synchronization between the PHP frontend and the Flask AI service requires consistent host configuration within the Docker environment.
+### Data
 
-**Project Note:** This platform is a refactored version of a legacy project, featuring **significant upgrades** as the AI/NLP engine, the deployment architecture (Docker/Docker Compose), and the overall backend stability.
+667 French interview questions labelled with their theme, 76 to 94 per theme. The full dataset is private. `ai_engine/dataset_sample.csv` shows the format (`question,theme`).
 
----
+### Model
 
-*Project developed as part of the Bachelor's Final Year Project.*
+`Dr-BERT/DrBERT-4GB`, a RoBERTa-style model pre-trained on French medical text, fine-tuned for sequence classification (4 epochs, Hugging Face `Trainer`, best checkpoint by validation loss). Training script: `ai_engine/train.py`.
+
+### Inference pipeline (`ai_engine/app.py`)
+
+1. The raw question goes to the fine-tuned model, which scores every theme.
+2. Keyword fallback: if the question contains a keyword listed for a theme in `keywords.csv`, that theme's score is raised to at least 0.8.
+3. The API answers with the top theme, its confidence and a status: `cas_1` accepted, `cas_2` theme not expected in this case, `cas_3` confidence below 0.5, `cas_4` empty input or error.
+
+### Evaluation
+
+`ai_engine/evaluate.py` retrains the same recipe on a fixed, stratified 80% of the data and tests on the other 20%: **134 questions the model never saw**. Full report, with per-theme scores and the confusion matrix: [`ai_engine/EVALUATION.md`](ai_engine/EVALUATION.md).
+
+| Input to the model | Accuracy | Macro F1 |
+|---|---|---|
+| Raw question | 95.5% | 0.956 |
+| **Raw question + keyword fallback (deployed)** | **92.5%** | **0.925** |
+| Lowercased, accents removed | 79.1% | 0.797 |
+| Lowercased, accents removed + keyword fallback | 79.9% | 0.806 |
+
+The evaluation also found a bug: the API used to lowercase the question and remove accents before classifying it, unlike the training data, which cost about 13 points against the deployed setup. The API now sends the raw question.
+
+**Limits of these numbers:** one split of a small dataset, so about ±3 points. The test questions come from the same hand-written dataset as the training questions, so real students who phrase things differently may see lower accuracy. The model is a teaching tool and must not be used for real diagnosis.
+
+## Run it
+
+Requirements: Docker with Docker Compose.
+
+```bash
+git clone https://github.com/aanis2780/Pulse-Lunges-Platform.git
+cd Pulse-Lunges-Platform
+docker-compose up -d --build
+```
+
+| Service | URL |
+|---|---|
+| Web application | http://localhost:8080 |
+| Adminer (database UI) | http://localhost:8081 (server `db`, user `root`, password `root_password`, database `school`) |
+| AI API | http://localhost:5000 (`GET /health`, `POST /classify`) |
+
+The database schema and demo accounts load automatically on the first start:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@admin.edu` | `admin` |
+| Teacher | `prof@faculte.edu` | `pass` |
+| Student | `etudiant@faculte.edu` | `pass` |
+
+To use another database password, copy `.env.example` to `.env` before the first start.
+
+**The trained model is not in this repository** (it is private). Without it in `ai_engine/model/`, the `ai` service does not start and level 3 cannot classify questions. Levels 1 and 2 work without it.
+
+Try the classifier directly:
+
+```bash
+curl -X POST localhost:5000/classify -H "Content-Type: application/json" \
+  -d '{"question":"Avez-vous mal à la poitrine ?","themes_attendus":["douleur thoracique"]}'
+```
+
+### Train and evaluate (needs `ai_engine/dataset.csv`)
+
+```bash
+cd ai_engine
+pip install -r requirements-train.txt
+python train.py      # writes model/ and label_mapping.txt
+python evaluate.py   # writes EVALUATION.md, does not touch model/
+```
+
+## Project structure
+
+```text
+web/            PHP application (pages at the top level, form handlers in traitement/, admin dashboard in dash/)
+ai_engine/      Flask API, training and evaluation scripts, keywords, label files
+database/       MySQL schema and demo data (school.sql)
+docker-compose.yml
+```
+
+## Status
+
+This project is finished and no longer developed. See [`CHANGELOG.md`](CHANGELOG.md) for the final round of fixes.

@@ -11,6 +11,9 @@
 ### Web
 - Removed `web/traitement/singup_teacher.php`. No page posted to it, and it wrote to a `demande_teacher` table that does not exist. Teacher accounts are created by the admin.
 
+### Docs
+- README rewritten: accurate feature description, author contribution, architecture diagram, evaluation results and their limits, run instructions with demo accounts.
+
 ## 2026-12-11: Security, Docker and cleanup update
 
 ### Security
