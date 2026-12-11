@@ -7,5 +7,8 @@ __pycache__/
 
 # Tes données lourdes (le modèle 5Go et le dataset)
 ai_engine/model/
+ai_engine/dataset.csv
 /data
 database/school.local.sql
+ai_engine/eval_output/
+ai_engine/.hf_cache/

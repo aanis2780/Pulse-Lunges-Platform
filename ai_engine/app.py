@@ -2,9 +2,8 @@ from flask import Flask, request, jsonify
 from transformers import AutoTokenizer, AutoModelForSequenceClassification, pipeline
 import os
 import json
-import csv
-import re
-import unicodedata
+
+from text_utils import load_keywords, preprocess_text, apply_weighted_fallback
 
 
 app = Flask(__name__)
@@ -25,18 +24,8 @@ except Exception as e:
     raise
 
 # Chargement des mots-clés depuis le CSV 
-keywords = {}
 try:
-    with open("keywords.csv", "r", encoding="utf-8") as f:
-        csv_reader = csv.reader(f)
-        next(csv_reader)  # Ignorer l'en-tête si présent
-        for row in csv_reader:
-            if len(row) >= 2:
-                label = row[0]
-                keyword = row[1]
-                if label not in keywords:
-                    keywords[label] = []
-                keywords[label].append(keyword)
+    keywords = load_keywords("keywords.csv")
     print("Mots-clés chargés avec succès!")
     print(f"Thèmes avec mots-clés : {list(keywords.keys())}")
 except Exception as e:
@@ -54,38 +43,6 @@ label_map = {
     "résultats d'examen": "résultats d'examen",
     "traitements en cours": "traitements en cours"
 }
-
-# Score pour le fallback pondéré
-FALLBACK_SCORE = 0.8
-
-def apply_weighted_fallback(outputs, question):
-    """Applique le système de fallback pondéré aux sorties du modèle"""
-    # Conversion des sorties en dictionnaire
-    scores = {pred['label']: pred['score'] for pred in outputs}
-    
-    # Application du fallback pondéré
-    text_lower = question.lower()
-    for label, kw_list in keywords.items():
-        for kw in kw_list:
-            if kw.lower() in text_lower:
-                # Si un mot-clé est trouvé, on met le score à FALLBACK_SCORE
-                # sauf si le score existant est déjà plus élevé
-                scores[label] = max(scores.get(label, 0), FALLBACK_SCORE)
-                break
-    
-    # Conversion en liste triée et au format attendu
-    sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
-    return [{"label": label, "score": score} for label, score in sorted_scores]
-
-def preprocess_text(text):
-    # 1. Minuscules
-    text = text.lower()
-    # 2. Suppression des accents
-    text = ''.join(c for c in unicodedata.normalize('NFD', text) if unicodedata.category(c) != 'Mn')
-    # 3. Suppression de la ponctuation (garde lettres, chiffres et espaces)
-    text = re.sub(r'[^a-z0-9\s]', '', text)
-    # 4. Suppression des espaces superflus
-    return text.strip()
 
 @app.route('/health', methods=['GET'])
 def health():
@@ -126,7 +83,7 @@ def classify_question():
         outputs = classifier(question_propre, top_k=None)
         
         # 3. Application du fallback (on garde la question brute pour les mots-clés)
-        outputs = apply_weighted_fallback(outputs, question_brute)
+        outputs = apply_weighted_fallback(outputs, question_brute, keywords)
         print(f"REQ | '{question_brute}' -> '{question_propre}' | Score: {outputs[0]['score']:.2f} | Label: {outputs[0]['label']}")
         
         print(f"Question brute : '{question_brute}'")

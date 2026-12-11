@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-11: AI engine refactor and teacher signup cleanup
+
+### AI engine
+- Text cleaning, keyword loading and the keyword fallback moved from `app.py` to `ai_engine/text_utils.py`, so other scripts (such as the evaluation) use the exact same code as the API. The API behaves the same.
+- `.gitignore` now excludes `ai_engine/dataset.csv`, the training data, which was not ignored before. It also excludes the evaluation outputs (`ai_engine/eval_output/`, `ai_engine/.hf_cache/`).
+
+### Web
+- Removed `web/traitement/singup_teacher.php`. No page posted to it, and it wrote to a `demande_teacher` table that does not exist. Teacher accounts are created by the admin.
+
 ## 2026-12-11: Security, Docker and cleanup update
 
 ### Security
@@ -41,4 +50,3 @@
 
 ### Known issues
 - Quiz and course creation, profile edits and quiz submissions do not carry a CSRF token yet. They do require login.
-- `traitement/singup_teacher.php` inserts into `demande_teacher`, a table missing from `database/school.sql`.
