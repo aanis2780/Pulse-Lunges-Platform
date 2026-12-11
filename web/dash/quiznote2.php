@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -33,6 +34,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
   <link href="css/style.css" rel="stylesheet">
 
+<link rel="stylesheet" href="../static/css/theme.css">
 </head>
 
 <body id="page-top">
@@ -41,7 +43,7 @@ if (session_status() === PHP_SESSION_NONE) {
  /*Ajouter le Dashboard*/
 include("dashboard.php");
 /*Ajouter la connexion a lbase de donnes*/
-include("traitement/function.php");
+require_once("traitement/function.php");
 
  ?>
 <!--*************************************************************************************-->
@@ -125,7 +127,7 @@ include("traitement/function.php");
                           $reslt=$row['resultat'];
                           $reslt1=$reslt-1;
 
-              echo '<td>'.$id_etd.'</td><td>'.$nom_etd.'</td><td>'.$date_etd.'</td><td>'.$id_quiz.'</td><td>'.$reslt1.'</td></tr>
+              echo '<td>'.e($id_etd).'</td><td>'.e($nom_etd).'</td><td>'.e($date_etd).'</td><td>'.e($id_quiz).'</td><td>'.e($reslt1).'</td></tr>
                ';
               
               

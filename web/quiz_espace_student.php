@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/traitement/function.php'; require_role('student_id', 'login_student.php');
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 ?>
 
 <!DOCTYPE html>
@@ -12,13 +13,13 @@ session_start();
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" crossorigin="anonymous">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/cours-espace.css">
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 <body>
 
 <?php
 include("traitement/navbar_student.php");
-include("traitement/function.php");
-capterConnexion($_SESSION['student_id']);
+require_once("traitement/function.php");
 
 if (isset($_GET['etat'])) {
   $etatMessages = [
@@ -74,12 +75,12 @@ function displayQuiz($quizTable, $quizIdField, $quizFormAction, $titreField, $re
                         <button type='submit' class='btn btn-outline-danger btnmarging'>Faire le test</button>
                       </form>
 
-                      <button class='btn btn-primary' type='button' data-toggle='collapse' data-target='#collapse_".$row[$quizIdField]."'
+                      <button class='btn btn-primary' type='button' data-toggle='collapse' data-target='#collapse_".e($row[$quizIdField])."'
                         aria-expanded='false' aria-controls='collapseExample'>
                         <i class='fas fa-sort-down fa-2x'></i> Voir mes résultats
                       </button>
 
-                      <div class='collapse' id='collapse_".$row[$quizIdField]."'>
+                      <div class='collapse' id='collapse_".e($row[$quizIdField])."'>
                         <div class='card card-body'>
                           <table class='table'>
                             <thead>
@@ -107,7 +108,7 @@ function displayQuiz($quizTable, $quizIdField, $quizFormAction, $titreField, $re
             }
           } else {
             $score = $res['resultat'] - 1;
-            echo "<tr><td>" . $score . " réponses correctes</td></tr>";
+            echo "<tr><td>" . e($score) . " réponses correctes</td></tr>";
           }
         }
       } else {

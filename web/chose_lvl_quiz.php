@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('teacher_id', 'login_teacher.php');
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 ?>
 
@@ -28,6 +29,7 @@ session_start();
 
     <title>Sélection du niveau quiz</title>
 
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 
 <body>
@@ -35,7 +37,7 @@ session_start();
 
 include("traitement/navbar_teacher.php");
 
-include("traitement/function.php");
+require_once("traitement/function.php");
 
 
  ?>

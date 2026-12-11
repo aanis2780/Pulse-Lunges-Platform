@@ -1,8 +1,9 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('student_id', 'login_student.php');
 
 
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 require_once 'config.php'; // Fichier de configuration pour les constantes
 require_once 'traitement/function.php'; // Inclusion de function.php avec le bon chemin
 
@@ -160,7 +161,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['question']) && $_SESS
     
     
     // Configuration de la requête cURL
-    $ch = curl_init('http://ai:5000/classify');
+    $ch = curl_init(FLASK_API_URL);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, FLASK_CONNECT_TIMEOUT);
+    curl_setopt($ch, CURLOPT_TIMEOUT, FLASK_TIMEOUT);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POST, true);
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
@@ -349,6 +352,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['diag_final'])) {
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
     <link rel="stylesheet" href="static/css/style3.css">
 
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 <body>
     <?php

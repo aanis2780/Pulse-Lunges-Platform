@@ -1,8 +1,10 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
 
-include('traitement/function.php');
+require_once('traitement/function.php');
 
-$id = $_GET['id'];
+check_csrf();
+$id = $_POST['id'] ?? '';
 
 
 
@@ -31,7 +33,7 @@ if ($result2->rowCount()!=0) {
             header("location: index.php");
 
         }else{
-            echo $row['type_user']." erreur dans le traitement! ";
+            echo e($row['type_user'])." erreur dans le traitement! ";
         }
     }
 }

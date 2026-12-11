@@ -1,7 +1,8 @@
 <?php
-session_start();
+require_once __DIR__ . '/traitement/function.php'; require_role('teacher_id', 'login_teacher.php');
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 include("traitement/navbar_teacher.php");
-include("traitement/function.php");
+require_once("traitement/function.php");
 ?>
 
 <!DOCTYPE html>
@@ -13,6 +14,7 @@ include("traitement/function.php");
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" crossorigin="anonymous">
     <!--<link rel="stylesheet" href="static/css/quiz.css">-->
     <title>Ajouter Quiz Niveau 3</title>
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 <body>
 

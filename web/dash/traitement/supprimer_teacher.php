@@ -1,18 +1,12 @@
 <?php
-	$sql = "DELETE FROM `teacher` WHERE teacher_id=?";
-   $value = array($id);
-   $result = PDO($sql,$value);
-   
-    if ($result) {
-			if($tab[count($tab)-1]=="teacher.php"){
-            
-            echo '<script language="Javascript"> document.location.replace("teacher.php?etat=true"); </script>';
-			}
-    
-}else{
-      if($tab[count($tab)-1]=="etudtrait.php"){
-      
-      echo '<script language="Javascript"> document.location.replace("teacher.php?etat=false"); </script>';
-     }
+require_once __DIR__ . '/function.php'; require_role('id', '../../login_admin.php');
+check_csrf();
+
+try {
+    PDO("DELETE FROM teacher WHERE teacher_id=?", [$_POST['id'] ?? '']);
+    header("Location: ../teacher.php?etat=true");
+} catch (PDOException $e) {
+    error_log("Erreur lors de la suppression du professeur : " . $e->getMessage());
+    header("Location: ../teacher.php?etat=false");
 }
-?>
+exit();

@@ -6,13 +6,13 @@
 
   *****************************************/
 
-session_start(); 
+if (session_status() === PHP_SESSION_NONE) { session_start(); } 
 
  $message = '';
 
 
 
-include("function.php");
+require_once("function.php");
 
 
 
@@ -78,7 +78,6 @@ include("function.php");
               
     $_POST['name']= test_input( $_POST['name']);
     $_POST['email']= test_input( $_POST['email']);
-    $_POST['password']= test_input($_POST['password'] );
     $_POST['date_of_birth']= test_input($_POST['date_of_birth'] );
 
 

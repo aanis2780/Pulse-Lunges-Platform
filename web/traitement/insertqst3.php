@@ -1,16 +1,18 @@
 <?php
-session_start();
-include("function.php");
+require_once __DIR__ . '/function.php'; require_role('teacher_id', '../login_teacher.php');
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+require_once("function.php");
 
 // Vérifie la session
-capterConnexion($_SESSION['teacher_id']);
 
 
 
 // Connexion à la base
-$conn = new mysqli("db", "root", "root_password", "school");
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 if ($conn->connect_error) {
-    die("Erreur de connexion: " . $conn->error);
+    error_log("insertqst3 DB: " . $conn->connect_error);
+    header("Location: ../addquiz3.php?etat=false");
+    exit();
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -102,13 +104,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
 
             $stmt->close();
-
-
-            // Vérification des données insérées
-            $verif = $conn->query("SELECT * FROM qst_quiz_3 WHERE quiz3_id = $quiz3_id AND theme = '" . $conn->real_escape_string($theme) . "'");
-            if ($row = $verif->fetch_assoc()) {
-
-            }
         }
 
         // Validation finale

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -29,6 +30,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
   <link href="css/style.css" rel="stylesheet">
 
+<link rel="stylesheet" href="../static/css/theme.css">
 </head>
 
 
@@ -39,7 +41,7 @@ if (session_status() === PHP_SESSION_NONE) {
  /*Ajouter le Dashboard*/
 include("dashboard.php");
 /*Ajouter la connexion a lbase de donnes*/
-include("traitement/function.php");
+require_once("traitement/function.php");
 
 if(isset($_GET['id'])){
 $id = $_GET['id'];
@@ -126,9 +128,9 @@ $result = PDO($sql,$value);
                 </style> -->
                 <?php 
                   if(isset($_GET['id'])){
-                    echo '<form action="traitement/modify_student.php?id='.$id.'" method="POST" id="formajout">';
+                    echo '<form action="traitement/modify_student.php?id='.e($id).'" method="POST" id="formajout">' . csrf_field();
                   }else{
-                    echo '<form action="traitement/add_student.php" method="POST" id="formajout">';
+                    echo '<form action="traitement/add_student.php" method="POST" id="formajout">' . csrf_field();
                   }
                 ?>
                 
@@ -137,35 +139,35 @@ $result = PDO($sql,$value);
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Code Etudiant</span>
                   </div>
-                  <input type="number" name="code_massar" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.$id.'"'; }
+                  <input type="number" name="code_massar" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.e($id).'"'; }
                   else{ echo 'placeholder="Auto" '; }?> disabled>
                 </div>
                 <div class="input-group mb-3">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Nom</span>
                   </div>
-                  <input type="text" name="name" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.$name.'"'; }?>>
+                  <input type="text" name="name" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.e($name).'"'; }?>>
                 </div>
              
                 <div class="input-group mb-3">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Date de naissance</span>
                   </div>
-                  <input type="date" name="date_of_birth" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.$date_of_birth.'"'; }?>>
+                  <input type="date" name="date_of_birth" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.e($date_of_birth).'"'; }?>>
                 </div>
                 
                 <div class="input-group mb-3">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Email</span>
                   </div>
-                  <input type="email" name="email" placeholder="exemple@domain.com" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.$email.'"'; }?>>
+                  <input type="email" name="email" placeholder="exemple@domain.com" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.e($email).'"'; }?>>
                 </div>
 
                 <div class="input-group mb-3">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Mot de passe</span>
                   </div>
-                  <input type="text" name="password" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php if(isset($_GET['id'])){ echo 'value="'.$password.'"'; }?>>
+                  <input type="text" name="password" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php echo isset($_GET['id']) ? 'placeholder="Laisser vide pour ne pas changer"' : 'required="required"'; ?>>
                 </div>
                 <input type="submit" name="submit" class="btn btn-info float-right">
                   </form>

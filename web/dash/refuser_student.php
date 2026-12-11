@@ -1,8 +1,10 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
 
-include('traitement/function.php');
+require_once('traitement/function.php');
 
-$id = $_GET['id'];
+check_csrf();
+$id = $_POST['id'] ?? '';
 
 $query1=" DELETE FROM demande_student WHERE id =?;";
 $value = array($id);

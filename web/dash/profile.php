@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -29,6 +30,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
   <link href="css/style.css" rel="stylesheet">
 
+<link rel="stylesheet" href="../static/css/theme.css">
 </head>
 
 <body id="page-top">
@@ -38,7 +40,7 @@ if (session_status() === PHP_SESSION_NONE) {
  /*Ajouter le Dashboard*/
 include("dashboard.php");
 /*Ajouter la connexion a lbase de donnes*/
-include("traitement/function.php");
+require_once("traitement/function.php");
 
 if(isset($_SESSION['id'])){
 $id = $_SESSION['id'];
@@ -91,26 +93,26 @@ $result = PDO($sql,$value);
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Id</span>
                   </div>
-                  <input type="number" name="id" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php  echo 'value="'.$id.'"'; ?> disabled>
+                  <input type="number" name="id" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php  echo 'value="'.e($id).'"'; ?> disabled>
                 </div>
                 <div class="input-group mb-3">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Nom</span>
                   </div>
-                  <input type="text" name="name" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php  echo 'value="'.$name.'"'; ?>disabled>
+                  <input type="text" name="name" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php  echo 'value="'.e($name).'"'; ?>disabled>
                 </div>
                 
                 <div class="input-group mb-3">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Email</span>
                   </div>
-                  <input type="email" name="email" placeholder="exemple@domain.com" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php  echo 'value="'.$email.'"'; ?>disabled>
+                  <input type="email" name="email" placeholder="exemple@domain.com" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php  echo 'value="'.e($email).'"'; ?>disabled>
                 </div>
                 <div class="input-group mb-3">
                   <div class="input-group-prepend">
                     <span class="input-group-text" id="inputGroup-sizing-default">Mot de passe</span>
                   </div>
-                  <input type="text" name="password" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php  echo 'value="'.$password.'"'; ?>disabled>
+                  <input type="text" name="password" class="form-control" required="required" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" <?php  echo 'value="'.e($password).'"'; ?>disabled>
                 </div>
                
                 

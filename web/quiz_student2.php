@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('student_id', 'login_student.php');
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 ?>
 
@@ -24,6 +25,7 @@ session_start();
 
 	<title>Quiz</title>
 
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 
 <body>
@@ -32,7 +34,7 @@ session_start();
 
       include("traitement/navbar_student.php");
 
-      include("traitement/function.php");
+      require_once("traitement/function.php");
 
  	?>
 
@@ -110,7 +112,7 @@ if ($stm->rowCount()!=0) {
 echo '<form action="traitement/quiztrait2.php" method="post">';
 
   
-echo '<input type="hidden"  name="id" value="'.$id_quiz.'" >';
+echo '<input type="hidden"  name="id" value="'.e($id_quiz).'" >';
   
 
   
@@ -158,7 +160,7 @@ while($q<=$nbr_qst){
       
       
       
-    <p class="card-text"><b>Case Study:</b> '.$cas_clinique.'</p>
+    <p class="card-text"><b>Case Study:</b> '.e($cas_clinique).'</p>
     <p class="card-text"><b>Age:</b> '.$c1.'</p>
     <p class="card-text"><b>Sexe:</b> '.$c2.'</p>
     <p class="card-text"><b>condition physique:</b> '.$c4.'</p>
@@ -178,13 +180,13 @@ while($q<=$nbr_qst){
         while($rou = $res1->fetch()){
           $audio_file = $rou['audio_file'];
           echo'<audio controls>
-          <source src="./static/audio/'.$audio_file.'" type="audio/mpeg">
+          <source src="./static/audio/'.e($audio_file).'" type="audio/mpeg">
           Your browser does not support the audio element.
     </audio><br>';
         }
 
       }
-    echo'<p class="card-text"style="font-size:20pt;"><b>Question '.$q.': '.$question.'</b></p>
+    echo'<p class="card-text"style="font-size:20pt;"><b>Question '.e($q).': '.e($question).'</b></p>
     
     
     
@@ -192,7 +194,7 @@ while($q<=$nbr_qst){
 
 
 foreach ($rep as $r) {
-  echo '<input type="checkbox" value="' . $r . '" name="' . $q . '[]" class="quizs"> ' . $r . '<br>';
+  echo '<input type="checkbox" value="' . e($r) . '" name="' . e($q) . '[]" class="quizs"> ' . e($r) . '<br>';
 }
 
 

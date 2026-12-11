@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('teacher_id', 'login_teacher.php');
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 ?>
 
@@ -28,6 +29,7 @@ session_start();
 
     <title>Profile</title>
 
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 
 <body>
@@ -38,7 +40,7 @@ session_start();
 
    include("traitement/navbar_teacher.php");
 
-   include("traitement/function.php");
+   require_once("traitement/function.php");
 
 
 
@@ -55,7 +57,6 @@ session_start();
 
    
 
-    capterConnexion($_SESSION['teacher_id']);
 
 
     ?>
@@ -131,9 +132,9 @@ if(isset($_SESSION['teacher_id'])){
 
                    
 
-                  <p class="card-text"><b><?php echo $name ; ?></b></p>
+                  <p class="card-text"><b><?php echo e($name) ; ?></b></p>
 
-                  <p class="card-text"><b><?php  echo $email."";?></b></p>
+                  <p class="card-text"><b><?php  echo e($email)."";?></b></p>
 
                 </div>
 
@@ -173,11 +174,11 @@ if(isset($_SESSION['teacher_id'])){
 
                     <p class="text"><b>Code : </b><?php  echo $_SESSION['teacher_id'];?></p>
 
-                    <p class="text"><b>Nom : </b><?php  echo $name;?></p>
+                    <p class="text"><b>Nom : </b><?php  echo e($name);?></p>
 
-                    <p class="text"><b>Date Naissance : </b><?php  echo $date_of_birth;?></p>
+                    <p class="text"><b>Date Naissance : </b><?php  echo e($date_of_birth);?></p>
 
-                    <p class="text"><b>Adresse : </b><?php  echo $email;?></p>
+                    <p class="text"><b>Adresse : </b><?php  echo e($email);?></p>
 
                 </div>
 
@@ -220,7 +221,7 @@ if(isset($_SESSION['teacher_id'])){
 
                               <?php 
                               
-                              echo '<input type="hidden" name="id" value="'.$_SESSION['teacher_id'].'"> ';?>
+                              echo '<input type="hidden" name="id" value="'.e($_SESSION['teacher_id']).'"> ';?>
 
                             
 
@@ -242,7 +243,7 @@ if(isset($_SESSION['teacher_id'])){
 
                                 <input type="text" class="form-control" id="recipient-name" name="name" 
 
-                                value=<?php echo $name; ?>>
+                                value="<?php echo e($name); ?>">
 
                             </div>
 
@@ -252,7 +253,7 @@ if(isset($_SESSION['teacher_id'])){
 
                                 <input type="date" class="form-control" id="recipient-name" name="date_of_birth"
 
-                                value=<?php echo $date_of_birth; ?>>
+                                value="<?php echo e($date_of_birth); ?>">
 
                             </div>
 
@@ -262,7 +263,7 @@ if(isset($_SESSION['teacher_id'])){
 
                                 <input type="text" class="form-control" id="recipient-name" name="email"
 
-                                value=<?php echo $email; ?>>
+                                value="<?php echo e($email); ?>">
 
                             </div>
 

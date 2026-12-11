@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/traitement/function.php'; require_role('teacher_id', 'login_teacher.php');
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 ?>
 
 <!DOCTYPE html>
@@ -11,13 +12,13 @@ session_start();
   <link rel="stylesheet" href="static/css/bootstrap.css">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" >
  
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 <body>
 
 <?php
 include("traitement/navbar_teacher.php");
-include("traitement/function.php");
-capterConnexion($_SESSION['teacher_id']);
+require_once("traitement/function.php");
 
 // Vérifier si l'ID du quiz est fourni
 if (!isset($_POST['quiz3_id']) && !isset($_GET['quiz3_id'])) {
@@ -129,8 +130,8 @@ if (!empty($error_message)) {
             
             if ($stm_students->rowCount() > 0) {
             ?>
-                <form method="post" action="note_quiz3.php?quiz3_id=<?php echo $quiz3_id; ?>">
-                <input type="hidden" name="quiz3_id" value="<?php echo $quiz3_id; ?>">
+                <form method="post" action="note_quiz3.php?quiz3_id=<?php echo e($quiz3_id); ?>">
+                <input type="hidden" name="quiz3_id" value="<?php echo e($quiz3_id); ?>">
                     <div class="table-responsive">
                         <table class="table table-striped table-hover">
                             <thead class="thead-dark">
@@ -165,12 +166,12 @@ if (!empty($error_message)) {
                                     echo "<td>".nl2br(test_input($student['question_posee']))."</td>";
                                     echo "<td>".test_input($student['theme_revele'])."</td>";
                                     echo "<td>".test_input($student['diagnostic'])."</td>";
-                                    echo "<td>".$date_passage."</td>";
+                                    echo "<td>".e($date_passage)."</td>";
                                     echo "<td>
                                             <div class='input-group'>
                                                 <input type='number' 
-                                                       name='notes[".$student['student_id']."]' 
-                                                       value='".$student['resultat']."' 
+                                                       name='notes[".e($student['student_id'])."]' 
+                                                       value='".e($student['resultat'])."' 
                                                        class='form-control' 
                                                        min='0' 
                                                        max='20' 

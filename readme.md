@@ -55,12 +55,12 @@ The fine-tuning process is automated via the `train.py` script. Key technical ch
 
 ## Installation for Developers
 1. Clone the repository and navigate to the project root.
-2. **Database:** Import `database/school.sql` into your local MySQL 8.0 instance. Ensure the audio assets (MP3 files) are correctly linked in the database.
-3. **Web Environment:** Configure your environment variables in `web/config.php` to connect to the database.
+2. **Database:** `database/school.sql` is loaded automatically on the first start (when `./data` is empty). Seed logins: `admin@admin.edu` / `admin`, `prof@faculte.edu` / `pass`, `etudiant@faculte.edu` / `pass`. Ensure the audio assets (MP3 files) are correctly linked in the database.
+3. **Web Environment:** Copy `.env.example` to `.env` to change the DB password. `web/config.php` reads its settings from the environment set in `docker-compose.yml`.
 4. **AI Engine(Quiz 3):** 
    - The AI engine runs as a service defined in docker-compose.yml.
-   - The container automatically handles dependency installation (pip install -r requirements.txt) and service startup (python app.py) upon execution.
-5. Ensure the PHP frontend is configured to communicate with the Flask API endpoint defined in app/config.php (using the service name http://ia:5000/classify as the host).
+   - The container installs `requirements.txt` (inference only, CPU torch) and runs `app.py` under gunicorn. Training needs `pip install -r requirements-train.txt`.
+5. The PHP frontend calls the Flask endpoint `FLASK_API_URL` (`http://ai:5000/classify`). Health check: `GET /health`.
 
 ## Contributor Expectations
 - Follow the established PSR-12 coding standard for PHP files.

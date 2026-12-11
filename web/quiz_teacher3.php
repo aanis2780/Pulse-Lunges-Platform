@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/traitement/function.php'; require_role('teacher_id', 'login_teacher.php');
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -9,12 +10,12 @@ session_start();
     <link rel="stylesheet" href="static/css/bootstrap.css">
     <link rel="stylesheet" href="static/css/index.css">
     <link rel="stylesheet" href="static/css/cours-espace.css">
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 <body>
 <?php
 include("traitement/navbar_teacher.php");
-include("traitement/function.php");
-capterConnexion($_SESSION['teacher_id']);
+require_once("traitement/function.php");
 
 if (!isset($_POST['id'])) {
     echo '<script language="Javascript"> document.location.replace("quiz_espace_teacher.php"); </script>';

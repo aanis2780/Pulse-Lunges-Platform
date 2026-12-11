@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 // Vérifier si l'utilisateur est connecté
 if (!isset($_SESSION['nom'])) {
     header("Location: ../index.php");
@@ -34,12 +35,13 @@ if (!isset($_SESSION['nom'])) {
   <link href="css/style.css" rel="stylesheet">
 
   
+<link rel="stylesheet" href="../static/css/theme.css">
 </head>
 
 <body id="page-top">
   <?php
   include("dashboard.php");
-  include("traitement/function.php");
+  require_once("traitement/function.php");
   ?>
 
   <!-- Begin Page Content -->
@@ -98,11 +100,11 @@ if (!isset($_SESSION['nom'])) {
               if ($stm->rowCount() != 0) {
                   while($row = $stm->fetch()) {
                       echo '<tr>';
-                      echo '<td>' . $row['student_id'] . '</td>';
+                      echo '<td>' . e($row['student_id']) . '</td>';
                       echo '<td>' . test_input($row['name']) . '</td>';
                       echo '<td>' . test_input($row['date_of_birth']) . '</td>';
-                      echo '<td>' . $row['quiz3_id'] . '</td>';
-                      echo '<td>' . $row['resultat'] . '</td>';
+                      echo '<td>' . e($row['quiz3_id']) . '</td>';
+                      echo '<td>' . e($row['resultat']) . '</td>';
                       echo '</tr>';
                   }
               }

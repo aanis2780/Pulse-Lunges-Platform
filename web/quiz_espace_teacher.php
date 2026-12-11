@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('teacher_id', 'login_teacher.php');
 
-  session_start();
+  if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 ?>
 
@@ -28,6 +29,7 @@
 
     <title>Evaluation Espace</title>
 
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 
 <body>
@@ -38,11 +40,10 @@
 
   include("traitement/navbar_teacher.php");
 
-  include("traitement/function.php");
+  require_once("traitement/function.php");
 
   //
 
-  capterConnexion($_SESSION['teacher_id']);
 ?>
 
   <!--END Nav bar-->
@@ -150,22 +151,22 @@
                   <h4 class="mt-0">Quiz : '.test_input($row['nom_quiz']).'</h4>
                   <div class="d-flex justify-content-center gap-2 mb-3">
                     <form method="post" action="quiz_teacher.php" class="mx-1">
-                      <input type="hidden" name="id" value="'.test_input($row['quiz1_id']).'">
+                      <input type="hidden" name="id" value="'.test_input($row['quiz1_id']).'">'.csrf_field().'
                       <button type="submit" class="btn btn-outline-primary">Consulter</button>
                     </form>
                     <form method="post" action="traitement/dropquiz1.php" class="mx-1">
-                      <input type="hidden" name="id" value="'.test_input($row['quiz1_id']).'">
+                      <input type="hidden" name="id" value="'.test_input($row['quiz1_id']).'">'.csrf_field().'
                       <button type="submit" class="btn btn-outline-danger" onclick="return confirm(\'Êtes-vous sûr de vouloir supprimer cet QUIZ ?\')">Supprimer</button>
                     </form>
                   </div>
 
-                  <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapse_'.$row['quiz1_id'].'"
+                  <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapse_'.e($row['quiz1_id']).'"
                     aria-expanded="false" aria-controls="collapseExample">
                     <i class="fas fa-sort-down fa-2x"></i> Étudiants Résultats
                   </button>
                 </div>
 
-                <div class="collapse" id="collapse_'.$row['quiz1_id'].'">
+                <div class="collapse" id="collapse_'.e($row['quiz1_id']).'">
                   <div class="card card-body">
                     <table class="table">
                       <thead>
@@ -211,9 +212,9 @@
 
                               echo '<tr>
 
-                                    <td>'.$nom_etd.'</td>
+                                    <td>'.e($nom_etd).'</td>
 
-                                    <td>'.$reslt1.'</td>
+                                    <td>'.e($reslt1).'</td>
 
                                     ';
 
@@ -327,22 +328,22 @@ echo'
                 <h4 class="mt-0">Quiz : '.test_input($row['nom_quiz']).'</h4>
                 <div class="d-flex justify-content-center gap-2 mb-3">
                   <form method="post" action="quiz_teacher2.php" class="mx-1">
-                    <input type="hidden" name="id" value="'.test_input($row['quiz2_id']).'">
+                    <input type="hidden" name="id" value="'.test_input($row['quiz2_id']).'">'.csrf_field().'
                     <button type="submit" class="btn btn-outline-primary">Consulter</button>
                   </form>
                   <form method="post" action="traitement/dropquiz2.php" class="mx-1">
-                    <input type="hidden" name="id" value="'.test_input($row['quiz2_id']).'">
+                    <input type="hidden" name="id" value="'.test_input($row['quiz2_id']).'">'.csrf_field().'
                     <button type="submit" class="btn btn-outline-danger" onclick="return confirm(\'Êtes-vous sûr de vouloir supprimer cet QUIZ ?\')">Supprimer</button>
                   </form>
                 </div>
 
-                <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapse_'.$row['quiz2_id'].'"
+                <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapse_'.e($row['quiz2_id']).'"
                   aria-expanded="false" aria-controls="collapseExample">
                   <i class="fas fa-sort-down fa-2x"></i> Étudiants Résultats
                 </button>
               </div>
 
-              <div class="collapse" id="collapse_'.$row['quiz2_id'].'">
+              <div class="collapse" id="collapse_'.e($row['quiz2_id']).'">
                 <div class="card card-body">
                   <table class="table">
                     <thead>
@@ -483,11 +484,11 @@ if ($stm8->rowCount() != 0) {
                       <h4 class="mt-0">Quiz : '.test_input($row['nom_quiz']).'</h4>
                       <div class="d-flex justify-content-center gap-2 mb-3">
                         <form method="post" action="quiz_teacher3.php" class="mx-1">
-                          <input type="hidden" name="id" value="'.test_input($row['quiz3_id']).'">
+                          <input type="hidden" name="id" value="'.test_input($row['quiz3_id']).'">'.csrf_field().'
                           <button type="submit" class="btn btn-outline-primary">Consulter</button>
                         </form>
                         <form method="post" action="traitement/dropquiz3.php" class="mx-1">
-                          <input type="hidden" name="id" value="'.test_input($row['quiz3_id']).'">
+                          <input type="hidden" name="id" value="'.test_input($row['quiz3_id']).'">'.csrf_field().'
                           <button type="submit" class="btn btn-outline-danger" onclick="return confirm(\'Êtes-vous sûr de vouloir supprimer cet QUIZ ?\')">Supprimer</button>
                         </form>
                       </div>

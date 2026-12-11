@@ -87,6 +87,11 @@ def preprocess_text(text):
     # 4. Suppression des espaces superflus
     return text.strip()
 
+@app.route('/health', methods=['GET'])
+def health():
+    return jsonify({"status": "ok"})
+
+
 @app.route('/classify', methods=['POST'])
 def classify_question():
     try:

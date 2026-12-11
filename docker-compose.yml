@@ -1,41 +1,67 @@
-version: '3.8'
-
 services:
-  
+
   web:
-    image: php:8.2-apache
+    build:
+      context: ./web
+      dockerfile: dockerfile
     volumes:
       - ./web:/var/www/html
-    command: /bin/sh -c "docker-php-ext-install mysqli pdo pdo_mysql && apache2-foreground"
+    environment:
+      DB_HOST: db
+      DB_NAME: school
+      DB_USER: root
+      DB_PASS: ${DB_ROOT_PASSWORD:-root_password}
+      FLASK_API_URL: http://ai:5000/classify
     ports:
       - "8080:80"
+    restart: unless-stopped
     networks:
       - app-network
     depends_on:
-      - db
-      - ai
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_started
+
   db:
     image: mysql:8.0
     environment:
       MYSQL_DATABASE: school
-      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_password}
     volumes:
       - ./data:/var/lib/mysql
+      # Runs only when ./data is empty (first start).
+      - ./database/school.sql:/docker-entrypoint-initdb.d/school.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
     networks:
       - app-network
 
   ai:
     build: ./ai_engine
-    command: python app.py
+    environment:
+      PYTHONUNBUFFERED: "1"
     ports:
       - "5000:5000"
     volumes:
       - ./ai_engine/model:/app/model
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+    restart: unless-stopped
     networks:
       - app-network
+
   adminer:
     image: adminer
-    restart: always
+    restart: unless-stopped
     ports:
       - "8081:8080"
     depends_on:

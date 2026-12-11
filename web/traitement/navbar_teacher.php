@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/function.php';
   $url = $_SERVER['REQUEST_URI'];
   $tab = explode("/", $url);
 
@@ -87,7 +88,7 @@ if ($title != "index") {
     echo '<div>
         <section style="background-color:#00A67E;height:180px;padding-top:40px;">
             <br><br><br><br>
-            <p><b><i class="fas fa-home"></i>&nbsp;Acceuil/' . $title . '</b></p>
+            <p><b><i class="fas fa-home"></i>&nbsp;Acceuil/' . e($title) . '</b></p>
         </section>
     </div>';
 }

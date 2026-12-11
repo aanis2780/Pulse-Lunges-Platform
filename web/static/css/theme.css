@@ -1,0 +1,211 @@
+/*
+ * theme.css : habillage visuel commun (couleurs, arrondis, ombres).
+ * Chargé en dernier sur chaque page, il ne modifie pas la mise en page.
+ * Pour revenir à l'ancien look, supprimer la ligne <link ... theme.css>.
+ */
+
+:root {
+    --pl-primary: #0d9488;
+    --pl-primary-dark: #0f766e;
+    --pl-primary-soft: #e6f6f4;
+    --pl-accent: #0891b2;
+    --pl-ink: #0f172a;
+    --pl-text: #334155;
+    --pl-muted: #64748b;
+    --pl-bg: #f6f8fb;
+    --pl-border: #e2e8f0;
+    --pl-danger: #e11d48;
+    --pl-radius: 12px;
+    --pl-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 6px 18px rgba(15, 23, 42, .06);
+    --pl-gradient: linear-gradient(120deg, #0f766e 0%, #0d9488 55%, #0891b2 100%);
+}
+
+/* ---------- Base ---------- */
+body {
+    background-color: var(--pl-bg);
+    color: var(--pl-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Liens simples uniquement : les liens .btn, .nav-link, etc. gardent leur style */
+a:not([class]) { color: var(--pl-primary); }
+a:not([class]):hover { color: var(--pl-primary-dark); }
+.login-content a:not([class]) { color: #999; }
+
+::selection { background: var(--pl-primary-soft); color: var(--pl-ink); }
+
+/* ---------- Barre de navigation ---------- */
+.navbar.bg-light {
+    background-color: rgba(255, 255, 255, .92) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+    backdrop-filter: saturate(180%) blur(8px);
+    box-shadow: 0 1px 0 var(--pl-border), 0 4px 16px rgba(15, 23, 42, .04);
+}
+.navbar-light .navbar-nav .nav-link {
+    color: var(--pl-text);
+    font-weight: 500;
+    transition: color .2s;
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+    color: var(--pl-primary);
+}
+.navbar .alien { color: var(--pl-ink); font-weight: 500; }
+.navbar .alien:hover { color: var(--pl-primary); }
+
+/* Fil d'Ariane sous la navbar */
+.sectionpath {
+    background-image: none !important;
+    background-color: var(--pl-primary-soft) !important;
+    color: var(--pl-primary-dark);
+    border-bottom: 1px solid #cdeae6;
+}
+
+/* ---------- Sections de l'accueil ---------- */
+.caracteristique { background-image: var(--pl-gradient); }
+.relation { background-color: #eef2f7; }
+.Departement { background-color: var(--pl-ink); }
+.contact { background-color: #eef2f7; }
+
+/* ---------- Pied de page ---------- */
+.footer { background-color: var(--pl-ink); color: #cbd5e1; }
+.footer .aa { color: #cbd5e1; }
+.footer .aa:hover { color: #fff; }
+
+/* ---------- Cartes ---------- */
+.card {
+    border: 1px solid var(--pl-border);
+    border-radius: var(--pl-radius);
+    box-shadow: var(--pl-shadow);
+}
+.card-header:first-child { border-radius: var(--pl-radius) var(--pl-radius) 0 0; }
+.card-title { color: var(--pl-ink); }
+.card-text { color: var(--pl-text); }
+
+/* ---------- Boutons ---------- */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color .2s, border-color .2s, box-shadow .2s, color .2s;
+}
+.btn:focus, .btn.focus { box-shadow: 0 0 0 3px rgba(13, 148, 136, .25); }
+
+.btn-primary, .btn-success {
+    background-color: var(--pl-primary);
+    border-color: var(--pl-primary);
+}
+.btn-primary:hover, .btn-success:hover,
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-success:not(:disabled):not(.disabled):active {
+    background-color: var(--pl-primary-dark);
+    border-color: var(--pl-primary-dark);
+}
+.btn-info { background-color: var(--pl-accent); border-color: var(--pl-accent); }
+.btn-info:hover { background-color: #0e7490; border-color: #0e7490; }
+.btn-danger { background-color: var(--pl-danger); border-color: var(--pl-danger); }
+.btn-danger:hover { background-color: #be123c; border-color: #be123c; }
+
+.btn-outline-primary, .btn-outline-success {
+    color: var(--pl-primary);
+    border-color: var(--pl-primary);
+}
+.btn-outline-primary:hover, .btn-outline-success:hover {
+    color: #fff;
+    background-color: var(--pl-primary);
+    border-color: var(--pl-primary);
+}
+.btn-outline-danger { color: var(--pl-danger); border-color: var(--pl-danger); }
+.btn-outline-danger:hover { color: #fff; background-color: var(--pl-danger); border-color: var(--pl-danger); }
+
+.text-primary { color: var(--pl-primary) !important; }
+.text-success { color: var(--pl-primary) !important; }
+.bg-primary { background-color: var(--pl-primary) !important; }
+
+/* ---------- Formulaires ---------- */
+.form-control, .custom-select {
+    border-color: var(--pl-border);
+    border-radius: 8px;
+}
+.form-control:focus, .custom-select:focus {
+    border-color: var(--pl-primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, .18);
+}
+.input-group-text {
+    background-color: var(--pl-primary-soft);
+    border-color: var(--pl-border);
+    color: var(--pl-primary-dark);
+}
+
+/* ---------- Tableaux ---------- */
+.table thead tr:not(.trst) th {
+    background-color: #f1f5f9;
+    color: var(--pl-ink);
+    border-bottom: 1px solid var(--pl-border);
+    font-weight: 600;
+}
+.table td, .table th { border-color: var(--pl-border); }
+.table-hover tbody tr:hover { background-color: var(--pl-primary-soft); }
+.trst { background-color: var(--pl-ink); }
+
+/* ---------- Alertes ---------- */
+.alert { border-radius: 10px; border: 0; }
+
+/* ---------- Onglets de l'espace quiz (cours-espace.css) ---------- */
+.tab { background-color: var(--pl-ink); }
+.tab button:hover,
+.tab button:focus,
+.tab button.active { background-color: var(--pl-primary); }
+
+/* ---------- Quiz (quiz.css) ---------- */
+.quizs:hover { border-color: var(--pl-primary); background-color: var(--pl-primary-soft); }
+
+/* ---------- Entretien clinique, quiz 3 (style3.css) ---------- */
+.chat-container { border-radius: 16px; }
+.chat-header { background-image: var(--pl-gradient); background-color: var(--pl-primary); }
+.message.etudiant { background-color: var(--pl-primary); }
+.message.patient { background-color: #fff; border: 1px solid var(--pl-border); color: var(--pl-ink); }
+.chat-history { background-color: var(--pl-bg); }
+.chat-history::-webkit-scrollbar-thumb:hover { background: var(--pl-primary); }
+.chat-container button { background-color: var(--pl-primary); }
+.chat-container button:hover { background-color: var(--pl-primary-dark); }
+.confirmation { background-color: var(--pl-primary); }
+.error { background-color: var(--pl-danger); }
+.chat-container input[type="text"]:focus { outline: 2px solid rgba(13, 148, 136, .35); border-color: var(--pl-primary); }
+
+/* ---------- Connexion (style.css) ---------- */
+.btnt { background-image: linear-gradient(to right, #0f766e, #0d9488, #0f766e); }
+.input-div:before, .input-div:after { background-color: var(--pl-primary); }
+.input-div.focus > .i > i { color: var(--pl-primary); }
+.login-content a:hover { color: var(--pl-primary); }
+.btn-secondary:hover, .btn-secondary:focus, .btn-secondary.focus {
+    background-color: var(--pl-primary);
+    border-color: var(--pl-primary);
+}
+
+/* ---------- Inscription (sign-up.css) ---------- */
+.contact-box { border-radius: 16px; overflow: hidden; }
+.contact-box .btn { background-color: var(--pl-primary); border-radius: 8px; }
+.contact-box .btn:hover { background-color: var(--pl-primary-dark); }
+.contact-box h2:after { background-color: var(--pl-primary); }
+.contact-box .field { border-radius: 8px; }
+.contact-box .field:focus { border-color: var(--pl-primary); }
+
+/* ---------- Tableau de bord admin (SB Admin 2) ---------- */
+#accordionSidebar,
+.sidebar.bg-gradient-primary {
+    background-color: var(--pl-ink) !important;
+    background-image: linear-gradient(180deg, #0f172a 0%, #134e4a 100%) !important;
+}
+.sidebar .nav-item.active .nav-link,
+.sidebar .nav-item .nav-link:hover { color: #fff; }
+.sidebar .nav-item.active .nav-link i,
+.sidebar .nav-item .nav-link:hover i { color: #5eead4; }
+.sidebar .collapse-inner .collapse-item.active,
+.sidebar .collapse-inner .collapse-item:hover { color: var(--pl-primary-dark); background-color: var(--pl-primary-soft); }
+#content-wrapper, #content { background-color: var(--pl-bg); }
+.topbar { box-shadow: 0 1px 0 var(--pl-border) !important; }
+.border-left-primary { border-left-color: var(--pl-primary) !important; }
+.border-left-info { border-left-color: var(--pl-accent) !important; }
+.bg-gradient-primary { background-image: var(--pl-gradient) !important; background-color: var(--pl-primary) !important; }
+#datatable { font-family: inherit; font-size: 15px; }
+.fa-style { color: var(--pl-text); }

@@ -1,6 +1,7 @@
-mai<?php
-session_start();
-include("function.php");
+<?php
+require_once __DIR__ . '/function.php'; require_role('teacher_id', '../login_teacher.php'); check_csrf();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+require_once("function.php");
 
 if (!isset($_POST['id']) || !isset($_SESSION['teacher_id'])) {
     header("Location: ../quiz_espace_teacher.php");

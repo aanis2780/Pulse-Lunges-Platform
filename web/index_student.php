@@ -1,7 +1,7 @@
-
 <?php
+require_once __DIR__ . '/traitement/function.php';
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 ?>
 
@@ -31,6 +31,7 @@ session_start();
 
     <title> Pulse Lunges Apprentissage</title>
 
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 
 <body>
@@ -75,7 +76,7 @@ session_start();
 
                   echo '<div class="carousel-item active">
 
-                  <img style="filter: blur(7px);"src="static/img/index/wall/'.$file.'" class="d-block w-100 mysize" alt="...">
+                  <img style="filter: blur(7px);"src="static/img/index/wall/'.e($file).'" class="d-block w-100 mysize" alt="...">
 
                       <div style="color:bleu;"class="carousel-caption d-none d-md-block">
 
@@ -91,7 +92,7 @@ session_start();
 
                 echo '<div style="filter: blur(4px);" class="carousel-item">
 
-                        <img src="static/img/index/wall/'.$file.'" class="d-block w-100 mysize" alt="...">
+                        <img src="static/img/index/wall/'.e($file).'" class="d-block w-100 mysize" alt="...">
 
                       </div>';
 
@@ -163,7 +164,7 @@ session_start();
   <!-- Carctéristique --> 
   <?php
 
-include("traitement/function.php");
+require_once("traitement/function.php");
 
 ?>
 
@@ -261,7 +262,7 @@ echo '
 
 
 
-<p class="card-text"style="font-size:20pt;"><b> '.$nom_cours.'</b></p>
+<p class="card-text"style="font-size:20pt;"><b> '.e($nom_cours).'</b></p>
 ';
 // affichage audio
 $query1 = "SELECT * from cours_audio where cours_id = ? " ;
@@ -274,14 +275,14 @@ if ($res1->rowCount()!=0){
     $audio_file = $rou['audio_file'];
     echo'<p><b>Audio '.$i.'</b></p>
     <audio controls>
-    <source src="./static/audio/'.$audio_file.'" type="audio/mpeg">
+    <source src="./static/audio/'.e($audio_file).'" type="audio/mpeg">
     Your browser does not support the audio element.
 </audio><br>';
 $i++;
   }
 
 }
-echo'<p class="card-text"style="font-size:20pt;"><b>Description</b><br>'.$description.'</p>
+echo'<p class="card-text"style="font-size:20pt;"><b>Description</b><br>'.e($description).'</p>
 
 
 

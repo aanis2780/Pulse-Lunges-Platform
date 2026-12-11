@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 // Vérifier si l'utilisateur est connecté
 if (!isset($_SESSION['nom'])) {
     header("Location: ../index.php");
@@ -35,6 +36,7 @@ if (!isset($_SESSION['nom'])) {
 
   <link href="css/style.css" rel="stylesheet">
 
+<link rel="stylesheet" href="../static/css/theme.css">
 </head>
 
 <body id="page-top">
@@ -43,7 +45,7 @@ if (!isset($_SESSION['nom'])) {
  /*Ajouter le Dashboard*/
 include("dashboard.php");
 /*Ajouter la connexion a lbase de donnes*/
-include("traitement/function.php");
+require_once("traitement/function.php");
 
  ?>
 <!--*************************************************************************************-->
@@ -106,11 +108,11 @@ include("traitement/function.php");
                             while($row = $stm->fetch()) {
                                 $note = $row['resultat'] - 1;
                                 echo '<tr>
-                                    <td>'.$row['student_id'].'</td>
+                                    <td>'.e($row['student_id']).'</td>
                                     <td>'.test_input($row['name']).'</td>
                                     <td>'.test_input($row['date_of_birth']).'</td>
-                                    <td>'.$row['quiz1_id'].'</td>
-                                    <td>'.$note.'</td>
+                                    <td>'.e($row['quiz1_id']).'</td>
+                                    <td>'.e($note).'</td>
                                 </tr>';
                             }
                         } else {

@@ -1,7 +1,7 @@
 <?php
-include("function.php");
+require_once __DIR__ . '/function.php'; require_role('teacher_id', '../login_teacher.php'); check_csrf();
+require_once("function.php");
 if (isset($_POST['id'])) {
-    echo $_POST['id'];
     $query1 = "DELETE FROM cours where cours_id= ?";
     $query2 = "DELETE FROM cours_audio where cours_id = ?";
     $values = array($_POST['id']);

@@ -42,6 +42,7 @@ if (isset($_SESSION['student_id'])) {
 
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 
 <body>

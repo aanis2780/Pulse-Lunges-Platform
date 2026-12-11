@@ -6,13 +6,13 @@
 
   *****************************************/
 
-session_start(); 
+if (session_status() === PHP_SESSION_NONE) { session_start(); } 
 
  $message = '';
 
 
 
-include("function.php");
+require_once("function.php");
 
 
 
@@ -79,6 +79,7 @@ $PASSWORD = '';
                     if(str_starts_with($row['password'], '$')) {
                         // Si oui, on vérifie avec password_verify
                         if(password_verify($_POST['password'], $row['password'])) {
+                            session_regenerate_id(true);
                             $_SESSION['email'] =  test_input($_POST['login']);
                             $_SESSION['teacher_id'] = $row['teacher_id'];
                             $_SESSION['nom'] = test_input($row['name']);
@@ -87,20 +88,8 @@ $PASSWORD = '';
                             $message = 'Votre mot de passe ou username incorrect';
                         }
                     } else {
-                        // Si non, on vérifie avec le mot de passe en clair
-                        if($_POST['password'] === $row['password']) {
-                            // Si correct, on hashe le mot de passe et on le met à jour
-                            $hashed_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-                            $update_query = "UPDATE teacher SET password = ? WHERE teacher_id = ?";
-                            PDO($update_query, [$hashed_password, $row['teacher_id']]);
-                            
-                            $_SESSION['email'] =  test_input($_POST['login']);
-                            $_SESSION['teacher_id'] = $row['teacher_id'];
-                            $_SESSION['nom'] = test_input($row['name']);
-                            header("Location: profile_teacher.php");
-                        } else {
-                            $message = 'Votre mot de passe ou username incorrect';
-                        }
+                        // Every stored password is a hash; anything else is invalid.
+                        $message = 'Votre mot de passe ou username incorrect';
                     }
                 }
                 else

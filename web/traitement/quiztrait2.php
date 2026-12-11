@@ -1,7 +1,8 @@
 <?php
-include("function.php");
+require_once __DIR__ . '/function.php'; require_role('student_id', '../login_student.php');
+require_once("function.php");
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 // Vérifier si le formulaire de quiz a été soumis
 if (isset($_POST['submit'])) {

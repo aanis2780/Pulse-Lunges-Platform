@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('student_id', 'login_student.php');
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 ?>
 
@@ -24,6 +25,7 @@ session_start();
 
 	<title>Quiz</title>
 
+<link rel="stylesheet" href="static/css/theme.css">
 </head>
 
 <body>
@@ -32,7 +34,7 @@ session_start();
 
       include("traitement/navbar_student.php");
 
-      include("traitement/function.php");
+      require_once("traitement/function.php");
 
  	?>
 
@@ -110,7 +112,7 @@ if ($stm->rowCount()!=0) {
 echo '<form action="traitement/quiztrait1.php" method="post">';
 
   
-echo '<input type="hidden"  name="id" value="'.$id_quiz.'" >';
+echo '<input type="hidden"  name="id" value="'.e($id_quiz).'" >';
   
 
   
@@ -154,20 +156,20 @@ while($q<=$nbr_qst){
       shuffle($rep);
 
       echo '
-      <p class="card-text"><b>Cas clinique:</b> '.$cas_clinique.'</p>
+      <p class="card-text"><b>Cas clinique:</b> '.e($cas_clinique).'</p>
       <audio controls>
-          <source src="./static/audio/'.$audio_file.'" type="audio/mpeg">
+          <source src="./static/audio/'.e($audio_file).'" type="audio/mpeg">
           Your browser does not support the audio element.
       </audio>
       
-      <p class="card-text"style="font-size:20pt;"><b>Question '.$q.': '.$question.'</b></p>
+      <p class="card-text"style="font-size:20pt;"><b>Question '.$q.': '.e($question).'</b></p>
       
   ';
        
 
       foreach ($rep as $r) {
 
-        echo '<input type="radio" value="'.$r.'"  name="'.$q.'" class="quizs">'.$r.'<br>';
+        echo '<input type="radio" value="'.e($r).'"  name="'.e($q).'" class="quizs">'.e($r).'<br>';
 
       }
 

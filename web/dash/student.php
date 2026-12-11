@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -33,6 +34,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
   <link href="css/style.css" rel="stylesheet">
 
+<link rel="stylesheet" href="../static/css/theme.css">
 </head>
 
 <body id="page-top">
@@ -41,7 +43,7 @@ if (session_status() === PHP_SESSION_NONE) {
  /*Ajouter le Dashboard*/
 include("dashboard.php");
 /*Ajouter la connexion a lbase de donnes*/
-include("traitement/function.php");
+require_once("traitement/function.php");
 
  ?>
 <!--*************************************************************************************-->
@@ -103,9 +105,9 @@ include("traitement/function.php");
             while($row = $result->fetch())
             {
 
-              echo '<td>'.$row['student_id'].'</td><td>'.$row['name'].'</td><td>'.$row['date_of_birth'].'</td><td>'.$row['email'].'</td><td>'.$row['password'];
-              echo '<td><button type="button" class="btn btn-warning" onclick=" window.location.href = \'student_trait.php?id='.$row['student_id'].'\';">Modifier</button></td>';
-              echo '<td><a   class="btn btn-danger" onclick="return confirm(\'Êtes-vous sûr de vouloir supprimer cet étudaint ?\')"href="supprimer.php?id='.$row['student_id'].'">Supprimer</a></td></tr>
+              echo '<td>'.e($row['student_id']).'</td><td>'.e($row['name']).'</td><td>'.e($row['date_of_birth']).'</td><td>'.e($row['email']).'</td><td>'.e($row['password']);
+              echo '<td><button type="button" class="btn btn-warning" onclick=" window.location.href = \'student_trait.php?id='.e($row['student_id']).'\';">Modifier</button></td>';
+              echo '<td><form method="POST" action="traitement/supprimer_student.php" onsubmit="return confirm(\'Êtes-vous sûr de vouloir supprimer cet étudaint ?\')">'.csrf_field().'<input type="hidden" name="id" value="'.e($row['student_id']).'"><button class="btn btn-danger">Supprimer</button></form></td></tr>
               ';
               
               

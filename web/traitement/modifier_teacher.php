@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/function.php'; require_role('teacher_id', '../login_teacher.php');
 
 
 
@@ -6,7 +7,7 @@
 
 
 
-include("function.php");
+require_once("function.php");
 
 
 $_POST['teacher_id']=$_POST['id'];

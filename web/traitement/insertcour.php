@@ -1,8 +1,9 @@
 <?php
+require_once __DIR__ . '/function.php'; require_role('teacher_id', '../login_teacher.php');
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
-include("function.php");
+require_once("function.php");
 
 
 

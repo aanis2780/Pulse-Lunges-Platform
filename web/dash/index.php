@@ -1,7 +1,8 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
 
 include("dashboard.php");
-include("traitement/function.php");
+require_once("traitement/function.php");
 
  ?>
  <!DOCTYPE html>
@@ -24,6 +25,7 @@ include("traitement/function.php");
   <!-- Custom styles for this template-->
   <link href="css/sb-admin-2.min.css" rel="stylesheet">
 
+<link rel="stylesheet" href="../static/css/theme.css">
 </head>
 
 <body id="page-top">
@@ -61,13 +63,13 @@ include("traitement/function.php");
 
                     while ($row = $result->fetch()) {
                         echo "<tr>";
-                        echo "<td>" . $row['id'] . "</td>";
-                        echo "<td>" . $row['name'] . "</td>";
-                        echo "<td>" . $row['date_of_birth'] . "</td>";
-                        echo "<td>" . $row['email'] . "</td>";
-                        echo "<td>" . $row['password'] . "</td>";
-                        echo '<td><a class="btn btn-success" onclick="return confirm(\'Êtes-vous sûr de vouloir accepter cet étudiant ?\')" href="accepter_student.php?id=' . $row['id'] . '">Accepter</a></td>';
-                        echo '<td><a class="btn btn-danger" onclick="return confirm(\'Êtes-vous sûr de vouloir refuser cet étudiant ?\')" href="refuser_student.php?id=' . $row['id'] . '">Refuser</a></td>';
+                        echo "<td>" . e($row['id']) . "</td>";
+                        echo "<td>" . e($row['name']) . "</td>";
+                        echo "<td>" . e($row['date_of_birth']) . "</td>";
+                        echo "<td>" . e($row['email']) . "</td>";
+                        echo "<td>" . e($row['password']) . "</td>";
+                        echo '<td><form method="POST" action="accepter_student.php" onsubmit="return confirm(\'Êtes-vous sûr de vouloir accepter cet étudiant ?\')">' . csrf_field() . '<input type="hidden" name="id" value="' . e($row['id']) . '"><button class="btn btn-success">Accepter</button></form></td>';
+                        echo '<td><form method="POST" action="refuser_student.php" onsubmit="return confirm(\'Êtes-vous sûr de vouloir refuser cet étudiant ?\')">' . csrf_field() . '<input type="hidden" name="id" value="' . e($row['id']) . '"><button class="btn btn-danger">Refuser</button></form></td>';
                         echo "</tr>";
                     }
                     ?>

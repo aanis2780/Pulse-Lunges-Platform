@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/function.php'; require_role('id', '../../login_admin.php'); check_csrf();
 /*Ajouter la connexion a lbase de donnes*/
-include("function.php");
+require_once("function.php");
 
 if (isset($_POST['name']) && isset($_POST['date_of_birth']) && isset($_POST['email']) && isset($_POST['password'])) {
 	$name = $_POST['name'];

@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../config.php';
+ini_set('display_errors', '0');
 
 function is_admin($type){
     return $type === "admin" ? 1 : 0;
@@ -17,31 +19,51 @@ function TypeUser($type){
     return $type === "admin" ? 1 : ($type === "professeur" ? 0 : ($type === "etudiant" ? -1 : null));
 }
 
-function capterConnexion($code){
-    if (!isset($code)) {
-        header("Location: index.php");  
+// Must run before any output. $key: 'id' (admin), 'teacher_id' or 'student_id'.
+function require_role($key, $loginPage){
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (empty($_SESSION[$key])) {
+        header("Location: " . $loginPage);
         exit();
     }
-    return 1;
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
 }
 
-function lastpage($array){
-    $url = (string)($_SERVER['HTTP_REFERER'] ?? '');
-    $tab = explode("/", $url);
-    $last = end($tab);
-    if (in_array($last, $array)) {
-        echo "<script> alert('You cannot see this page if you are not logged in');</script>";
+// Hidden input for every POST form that changes data.
+function csrf_field(){
+    return '<input type="hidden" name="csrf" value="' . e($_SESSION['csrf'] ?? '') . '">';
+}
+
+function check_csrf(){
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+        || !hash_equals($_SESSION['csrf'] ?? '', (string)($_POST['csrf'] ?? ''))) {
+        http_response_code(403);
+        exit('Requête invalide.');
     }
+}
+
+function e($s){
+    return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8', false); // false: some DB rows are already escaped by test_input()
 }
 
 function connecte(){
-    try {
-        $db = new PDO('mysql:host=db;port=3306;dbname=school;charset=utf8', 'root', 'root_password');
-        $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        $db->query("SET NAMES utf8mb4");
+    static $db = null;
+    if ($db) {
         return $db;
-    } catch (PDOException $e) {   
-        die("Database connection error: " . $e->getMessage());
+    }
+    try {
+        $db = new PDO(DB_DSN, DB_USER, DB_PASS);
+        $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        return $db;
+    } catch (PDOException $e) {
+        error_log("DB connection error: " . $e->getMessage());
+        http_response_code(503);
+        exit("Service momentanément indisponible.");
     }
 }
 

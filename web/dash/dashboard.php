@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/traitement/function.php'; require_role('id', '../login_admin.php');
   if (session_status() === PHP_SESSION_NONE) {
       session_start();
 }

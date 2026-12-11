@@ -1,9 +1,7 @@
-Flask==2.2.5
-numpy==1.26.0
-requests==2.34.2
-torch==2.6.0
+# Inference only (the ai container). Training extras: requirements-train.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
 transformers==4.48.3
-pandas
-scikit-learn
-datasets
-accelerate
+numpy==1.26.0
+Flask==2.2.5
+gunicorn==23.0.0

@@ -1,5 +1,6 @@
 <?php
-include("function.php");
+require_once __DIR__ . '/function.php'; require_role('teacher_id', '../login_teacher.php'); check_csrf();
+require_once("function.php");
 
 if (isset($_POST['id'])) {
     try {
