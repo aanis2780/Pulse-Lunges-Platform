@@ -3,7 +3,7 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification, pipe
 import os
 import json
 
-from text_utils import load_keywords, preprocess_text, apply_weighted_fallback
+from text_utils import load_keywords, apply_weighted_fallback
 
 
 app = Flask(__name__)
@@ -76,18 +76,14 @@ def classify_question():
 
         themes_attendus = data.get('themes_attendus', [])
         
-        # 1. Nettoyage pour le modèle (plus agressif)
-        question_propre = preprocess_text(question_brute)
+        # 1. Classification sur la question brute : le modèle a été entraîné sur du texte non nettoyé
+        #    (le nettoyage faisait passer l'exactitude de 95 % à 80 %, voir EVALUATION.md)
+        outputs = classifier(question_brute, top_k=None)
         
-        # 2. Classification (on envoie le texte propre au modèle BERT)
-        outputs = classifier(question_propre, top_k=None)
-        
-        # 3. Application du fallback (on garde la question brute pour les mots-clés)
+        # 2. Application du fallback par mots-clés
         outputs = apply_weighted_fallback(outputs, question_brute, keywords)
-        print(f"REQ | '{question_brute}' -> '{question_propre}' | Score: {outputs[0]['score']:.2f} | Label: {outputs[0]['label']}")
+        print(f"REQ | '{question_brute}' | Score: {outputs[0]['score']:.2f} | Label: {outputs[0]['label']}")
         
-        print(f"Question brute : '{question_brute}'")
-        print(f"Question nettoyée : '{question_propre}'")
         print(f"Top prédiction : {outputs[0]['label']} avec score {outputs[0]['score']:.4f}")
 
         first_output = outputs[0]

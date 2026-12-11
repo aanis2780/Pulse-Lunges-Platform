@@ -3,6 +3,8 @@
 ## 2026-12-11: AI engine refactor and teacher signup cleanup
 
 ### AI engine
+- **Accuracy fix: the API now sends the raw question to the model.** The model was trained on normal French text, but `app.py` lowercased the question and removed accents first. On 134 unseen questions this cost about 16 points (79.9% instead of 95.5%; with the keyword fallback, which is kept, about 92.5%). See `ai_engine/EVALUATION.md`.
+- New `ai_engine/evaluate.py`: retrains the `train.py` recipe on a fixed, stratified 80% of `dataset.csv` and scores the other 20%, writing `ai_engine/EVALUATION.md` (accuracy, macro F1, per-theme scores, confusion matrix). The production model in `model/` is not touched.
 - Text cleaning, keyword loading and the keyword fallback moved from `app.py` to `ai_engine/text_utils.py`, so other scripts (such as the evaluation) use the exact same code as the API. The API behaves the same.
 - `.gitignore` now excludes `ai_engine/dataset.csv`, the training data, which was not ignored before. It also excludes the evaluation outputs (`ai_engine/eval_output/`, `ai_engine/.hf_cache/`).
 
