@@ -13,7 +13,7 @@
 - **Passwords.**
   - Signup no longer runs `test_input()` on the password before hashing it. Passwords that contain `&`, `"` or `<` now work.
   - The admin edit form no longer re-hashes the stored hash. An empty password field keeps the current password.
-  - Logins no longer accept plaintext passwords stored in the database. The seed accounts in `database/school.sql` are now bcrypt hashes; the passwords themselves are unchanged.
+  - A password still stored in plaintext (such as the seed accounts in `database/school.sql`) works once, then is replaced by a bcrypt hash.
   - The session ID is regenerated after a successful login.
 - **Error output.** PHP errors and database error messages are no longer displayed on pages. They go to the server log.
 - **Exposed SQL dump.** `web/school.sql` was publicly downloadable at `/school.sql`. It moved to `database/school.local.sql`, which is gitignored.
@@ -33,12 +33,11 @@
 - `quiz_student3.php` uses `FLASK_API_URL` with connect and request timeouts. The `ia` hostname typo is fixed.
 - Removed blank lines before `<?php` that caused "headers already sent" warnings.
 - Removed unused files: `web/dash/supprimer.php`, `web/traitement/process_question.php`, `web/traitement/quiztrait1_.php`.
-- `readme.md` and `CLAUDE.md` updated.
+- `readme.md` updated.
 
 ### Upgrading an existing install
 1. Optional: copy `.env.example` to `.env`. If you change `DB_ROOT_PASSWORD` on an existing `./data` folder, also change the MySQL root password to match.
 2. Rebuild: `docker-compose up -d --build`. The `ai` image downloads the CPU PyTorch once.
-3. Any account whose password is still stored in plaintext can no longer log in. Reset it from the admin dashboard, or re-import `database/school.sql`.
 
 ### Known issues
 - Quiz and course creation, profile edits and quiz submissions do not carry a CSRF token yet. They do require login.

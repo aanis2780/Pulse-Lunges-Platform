@@ -90,8 +90,23 @@ $PASSWORD = '';
                             $message = 'Votre mot de passe ou username incorrect';
                         }
                     } else {
-                        // Every stored password is a hash; anything else is invalid.
-                        $message = 'Votre mot de passe ou username incorrect';
+                        // Si non, on vérifie avec le mot de passe en clair
+                        if($_POST['password'] === $row['password']) {
+                            // Si correct, on hashe le mot de passe et on le met à jour
+                            $hashed_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+                            $update_query = "UPDATE admin_ SET password = ? WHERE id = ?";
+                            PDO($update_query, [$hashed_password, $row['id']]);
+                            
+                            session_regenerate_id(true);
+                            
+                            $_SESSION['email'] =  test_input($_POST['login']);
+                            $_SESSION['id'] = $row['id'];
+                            $_SESSION['nom'] = test_input($row['name']);
+                            $_SESSION['date_of_birth'] = test_input($row['date_of_birth']);
+                            header("Location: ./amaster/dash/index.php");
+                        } else {
+                            $message = 'Votre mot de passe ou username incorrect';
+                        }
                     }
                 }
                 else

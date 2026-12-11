@@ -88,8 +88,22 @@ $PASSWORD = '';
                             $message = 'Votre mot de passe ou username incorrect';
                         }
                     } else {
-                        // Every stored password is a hash; anything else is invalid.
-                        $message = 'Votre mot de passe ou username incorrect';
+                        // Si non, on vérifie avec le mot de passe en clair
+                        if($_POST['password'] === $row['password']) {
+                            // Si correct, on hashe le mot de passe et on le met à jour
+                            $hashed_password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+                            $update_query = "UPDATE student SET password = ? WHERE student_id = ?";
+                            PDO($update_query, [$hashed_password, $row['student_id']]);
+                            
+                            session_regenerate_id(true);
+                            
+                            $_SESSION['email'] =  test_input($_POST['login']);
+                            $_SESSION['student_id'] = $row['student_id'];
+                            $_SESSION['nom'] = test_input($row['name']);
+                            header("Location: profile_student.php");
+                        } else {
+                            $message = 'Votre mot de passe ou username incorrect';
+                        }
                     }
                 }
                 else
